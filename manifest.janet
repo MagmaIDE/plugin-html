@@ -11,5 +11,4 @@
    :entry "main.janet"
    :languages ["html"]
    :extensions {"html" ["html" "htm"]}
-   :lsp {"html" {:single-file true}}
    :capabilities [:process-execution :editor-access]})

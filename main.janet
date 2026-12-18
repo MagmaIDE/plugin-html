@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "html" "treesitter")
-(semantic/register-provider "html" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 # Auto-activated for .html/.htm buffers by the core extension map on
 # buffer-created.
@@ -16,3 +14,13 @@
             (def width (option/get "html-indent-width"))
             (option/set-local "tab-width" width)
             (option/set-local "indent-width" width))})
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
+
+(command/define "html-preview"
+  (fn [&]
+    (when-let [buf (buffer/current)
+               path (buffer/path buf)]
+      (preview/open path "html"))))
+
+(keymap/set "space c p" "html-preview" :html-mode)
